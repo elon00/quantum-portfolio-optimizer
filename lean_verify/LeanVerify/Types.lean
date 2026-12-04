@@ -1,12 +1,9 @@
+-- Grounded in quantum-portfolio-optimizer (contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol, scripts/generate_urs_certificate.py)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def quantum_portfolio_optimizerUnitCostWei : Nat := 100000
+def quantum_portfolio_optimizerMaxCap : Nat := 10000
+def quantum_portfolio_optimizerDecimals : Nat := 18
+inductive QuantumPortfolioOptimizerErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
